@@ -19,10 +19,20 @@
 | filesystem | 文件读写 |
 | mittatools | 本地工具集（Bing 搜索 / fetch_url / git / 文件搜索） |
 | context7 | 文档检索 |
-| sqlite / dbhub | 数据库查询 |
+| sqlite | SQLite 数据库查询 |
+| dbhub | 通用数据库查询 |
 | memory | 持久记忆 |
 | sequential-thinking | 推理链 |
 | time | 时间工具 |
+
+## 用户自定义 MCP
+
+除内置 8 台外，用户可在设置页添加自己的 MCP Server：
+
+- **存储**：配置存 PostgreSQL，按用户隔离，互不影响
+- **热重载**：保存后调 `/api/mcp/reload` 即时生效，不用重启
+- **传输**：支持 `stdio`（本地子进程）和 `sse`（远程 HTTP）两种
+- **第一方常驻 / 第三方懒加载**：内置 server 启动时即连，用户自定义 server 首次调用工具时才连，省冷启动时间
 
 ## 安全校验（接入前置）
 
