@@ -4,10 +4,11 @@
 
 ```
 push → GitHub Actions
-       ├─ 回归门禁（pytest 73 用例）
-       ├─ Buildx 镜像 → 阿里云 ACR
-       ├─ rsync 增量同步前端/配置
-       └─ SSH 到 ECS → docker compose pull + up -d
+       ├─ 回归门禁（agent-regression.yml，pytest 73 用例）
+       ├─ Buildx 镜像 → 阿里云 ACR（或复用 latest）
+       ├─ rsync 增量同步前端/配置/知识库
+       ├─ 蓝绿入库：embedding 入新 collection FAQ_KB_<sha> → 切 collection
+       └─ SSH 到 ECS → docker compose pull + up -d → 健康检查 ×24（失败回滚）
 ```
 
 ## 一键部署
