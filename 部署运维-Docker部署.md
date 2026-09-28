@@ -39,6 +39,8 @@ docker compose up -d
 
 镜像瘦身 414MB（2026-09-28）：消除 `chown -R` 层——Docker overlay 下 chown 触发 copy-up 整树复制，uv 工具链（~400MB）存两份。改 `useradd` 提前 + uv 工具以 appuser 安装 + `COPY --chown`，chown 层彻底消除，运行行为不变。
 
+磁盘清理 + 自动回滚（2026-09-28）：频繁部署时旧镜像都在 24h 内、原 `until=24h` 过滤器清不掉 → 磁盘满 → chromadb 写盘失败 → 健康检查 24 连败 CI 红。改 pull **前** `docker image prune -af` + `docker builder prune -af` 全量清理；pull 前把当前 latest 打 `rollback_<时间戳>` tag，健康检查 24 连败自动回滚到备份版本。
+
 ## 回滚
 
 ```bash
