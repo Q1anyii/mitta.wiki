@@ -37,6 +37,8 @@ docker compose up -d
 
 缓存导出提速（2026-09-28）：`cache-to` 加 zstd level 3 压缩；依赖未变时跳过缓存导出（代码层 ~15MB 无缓存收益，依赖层 2-3GB 数月才变一次），纯代码改动 export 105s → 0s。
 
+镜像瘦身 414MB（2026-09-28）：消除 `chown -R` 层——Docker overlay 下 chown 触发 copy-up 整树复制，uv 工具链（~400MB）存两份。改 `useradd` 提前 + uv 工具以 appuser 安装 + `COPY --chown`，chown 层彻底消除，运行行为不变。
+
 ## 回滚
 
 ```bash
